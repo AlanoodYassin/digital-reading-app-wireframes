@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>App Wireframe</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      /* Basic Setup */
+      :root {
+        --bg-main: #ffffff;
+        --bg-alt: #f0f0f0;
+        --text-color: #333333;
+        --border-color: #cccccc;
+        --brand-color: #007bff;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        margin: 0;
+        background-color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px 0;
+      }
+
+      /* Phone Mockup */
+      .phone-mockup {
+        width: 375px;
+        height: 812px;
+        background-color: var(--bg-main);
+        border-radius: 40px;
+        border: 10px solid #111;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .phone-screen {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      /* General Page Styles */
+      .page {
+        display: none; /* Hidden by default */
+        flex-direction: column;
+        flex-grow: 1;
+        width: 100%;
+        animation: fadeIn 0.3s;
+      }
+      .page.active {
+        display: flex;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .page-header {
+        padding: 16px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: var(--bg-alt);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .page-header.reader-header {
+        background-color: rgba(255, 255, 255, 0.9);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .page-header h2 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--text-color);
+        text-align: center;
+      }
+
+      .page-content {
+        padding: 16px;
+        flex-grow: 1;
+        overflow-y: auto;
+      }
+
+      .back-button {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--brand-color);
+        cursor: pointer;
+      }
+
+      /* Search Bar */
+      .search-bar-container {
+        padding: 16px;
+        background-color: var(--bg-alt);
+      }
+      .search-bar {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-sizing: border-box; /* Important */
+      }
+
+      /* Book List / Shelf */
+      .book-list {
+        margin-top: 16px;
+      }
+
+      .book-list h3,
+      .page-content h3 {
+        margin-top: 0;
+        color: var(--text-color);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 8px;
+      }
+
+      .book-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+      }
+
+      .book-cover {
+        width: 60px;
+        height: 90px;
+        background-color: #ddd;
+        border: 1px solid #ccc;
+        margin-right: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.8rem;
+        color: #888;
+        text-align: center;
+      }
+
+      .book-info {
+        flex-grow: 1;
+      }
+
+      .book-info h4 {
+        margin: 0 0 4px 0;
+        color: var(--text-color);
+      }
+
+      .book-info p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      /* Main Navigation */
+      .main-nav {
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid var(--border-color);
+        padding: 8px 0;
+        background-color: var(--bg-alt);
+        margin-top: auto; /* Pushes nav to bottom */
+      }
+
+      .nav-item {
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-grow: 1;
+        padding: 8px;
+        font-size: 0.8rem;
+        color: #888;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-item i {
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+      }
+
+      .nav-item.active {
+        color: var(--brand-color);
+      }
+
+      /* Book Detail Page */
+      .book-detail-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .book-detail-cover {
+        width: 150px;
+        height: 225px;
+        background-color: #ddd;
+        border: 1px solid #ccc;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1rem;
+        color: #888;
+      }
+
+      .book-detail-info {
+        text-align: center;
+        margin-top: 16px;
+      }
+
+      .book-detail-info h2 {
+        margin: 0;
+      }
+      .book-detail-info p {
+        margin: 4px 0 16px 0;
+        font-size: 1rem;
+        color: #666;
+      }
+
+      .button {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        margin-top: 10px;
+        box-sizing: border-box;
+      }
+
+      .button-primary {
+        background-color: var(--brand-color);
+        color: white;
+      }
+
+      .button-secondary {
+        background-color: #eee;
+        color: var(--brand-color);
+        border: 1px solid var(--brand-color);
+      }
+
+      /* Reader Screen */
+      .reader-content {
+        font-family: "Georgia", serif;
+        font-size: 18px;
+        line-height: 1.7;
+        padding: 16px;
+      }
+      .reader-content.bg-sepia {
+        background-color: #fbf0d9;
+      }
+      .reader-content.bg-dark {
+        background-color: #222;
+        color: #eee;
+      }
+
+      .reader-content.font-small {
+        font-size: 16px;
+      }
+      .reader-content.font-large {
+        font-size: 22px;
+      }
+
+      /* Reader Settings Modal */
+      .modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: none; /* Hidden by default */
+        justify-content: flex-end; /* Aligns modal to bottom */
+        align-items: stretch;
+        z-index: 100;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .reader-settings-modal {
+        background-color: white;
+        padding: 24px;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        animation: slideUp 0.3s;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(100%);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      .reader-settings-modal h3 {
+        margin-top: 0;
+        text-align: center;
+      }
+
+      .setting-group {
+        margin-bottom: 20px;
+      }
+
+      .setting-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .choice-group {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .choice-button {
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: var(--bg-alt);
+      }
+
+      .choice-button.active {
+        background-color: var(--brand-color);
+        color: white;
+        border-color: var(--brand-color);
+      }
+
+      /* Profile Page */
+      .profile-header {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .profile-icon {
+        font-size: 4rem;
+        color: #aaa;
+        background-color: #eee;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 16px auto;
+      }
+
+      .stats-container {
+        display: flex;
+        justify-content: space-around;
+        background-color: var(--bg-alt);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-item .value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--brand-color);
+      }
+
+      .stat-item .label {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .badge-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 16px;
+      }
+
+      .badge-item {
+        text-align: center;
+      }
+
+      .badge-icon {
+        font-size: 2.5rem;
+        color: #ddd; /* Locked */
+      }
+
+      .badge-icon.unlocked {
+        color: #f9a825; /* Gold */
+      }
+
+      .badge-item p {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <!-- PAGE: Library (Home) -->
+        <div id="page-library" class="page active">
+          <div class="page-header">
+            <h2>Library</h2>
+          </div>
+          <div class="page-content">
+            <h3>Continue Reading</h3>
+            <div class="book-list">
+              <div
+                class="book-item"
+                data-action="showPage"
+                data-target="page-reader"
+              >
+                <div class="book-cover">Book 1</div>
+                <div class="book-info">
+                  <h4>The Midnight Library</h4>
+                  <p>Matt Haig</p>
+                  <!-- Simple progress bar -->
+                  <div
+                    style="
+                      width: 100%;
+                      background: #eee;
+                      border-radius: 4px;
+                      margin-top: 5px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 45%;
+                        height: 8px;
+                        background: var(--brand-color);
+                        border-radius: 4px;
+                      "
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3>My Offline Books</h3>
+            <div class="book-list">
+              <div
+                class="book-item"
+                data-action="showPage"
+                data-target="page-reader"
+              >
+                <div class="book-cover">Book 2</div>
+                <div class="book-info">
+                  <h4>Dune</h4>
+                  <p>Frank Herbert</p>
+                </div>
+              </div>
+              <div class="book-item">
+                <div class="book-cover">Book 3</div>
+                <div class="book-info">
+                  <h4>Project Hail Mary</h4>
+                  <p>Andy Weir</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <nav class="main-nav">
+            <button
+              class="nav-item active"
+              data-action="showPage"
+              data-target="page-library"
+            >
+              <i class="fas fa-book-bookmark"></i>Library
+            </button>
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-browse"
+            >
+              <i class="fas fa-search"></i>Browse
+            </button>
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-profile"
+            >
+              <i class="fas fa-user"></i>Profile
+            </button>
+          </nav>
+        </div>
+
+        <!-- PAGE: Browse -->
+        <div id="page-browse" class="page">
+          <div class="page-header">
+            <h2>Browse</h2>
+          </div>
+          <div class="search-bar-container">
+            <input
+              type="text"
+              class="search-bar"
+              placeholder="Search title or author..."
+              id="search-input"
+            />
+          </div>
+          <div class="page-content">
+            <h3>Trending Now</h3>
+            <div class="book-list">
+              <div
+                class="book-item"
+                data-action="showPage"
+                data-target="page-book-detail"
+              >
+                <div class="book-cover">Book 6</div>
+                <div class="book-info">
+                  <h4>Fourth Wing</h4>
+                  <p>Rebecca Yarros</p>
+                </div>
+              </div>
+              <div
+                class="book-item"
+                data-action="showPage"
+                data-target="page-book-detail"
+              >
+                <div class="book-cover">Book 7</div>
+                <div class="book-info">
+                  <h4>Atomic Habits</h4>
+                  <p>James Clear</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>Or Browse by Genre</h3>
+            <div class="book-list">
+              <!-- Simplified list for genres -->
+              <div class="book-item">
+                <div class="book-info"><h4>Science Fiction</h4></div>
+              </div>
+              <div class="book-item">
+                <div class="book-info"><h4>Fantasy</h4></div>
+              </div>
+              <div class="book-item">
+                <div class="book-info"><h4>Mystery</h4></div>
+              </div>
+              <div class="book-item">
+                <div class="book-info"><h4>Non-Fiction</h4></div>
+              </div>
+            </div>
+          </div>
+          <nav class="main-nav">
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-library"
+            >
+              <i class="fas fa-book-bookmark"></i>Library
+            </button>
+            <button
+              class="nav-item active"
+              data-action="showPage"
+              data-target="page-browse"
+            >
+              <i class="fas fa-search"></i>Browse
+            </button>
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-profile"
+            >
+              <i class="fas fa-user"></i>Profile
+            </button>
+          </nav>
+        </div>
+
+        <!-- PAGE: Search Results (Mock) -->
+        <div id="page-search-results" class="page">
+          <div class="page-header">
+            <button
+              class="back-button"
+              data-action="showPage"
+              data-target="page-browse"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <h2>Search Results</h2>
+          </div>
+          <div class="page-content">
+            <div class="book-list">
+              <div
+                class="book-item"
+                data-action="showPage"
+                data-target="page-book-detail"
+              >
+                <div class="book-cover">Book 4</div>
+                <div class="book-info">
+                  <h4>The Three-Body Problem</h4>
+                  <p>Cixin Liu</p>
+                </div>
+              </div>
+              <div class="book-item">
+                <div class="book-cover">Book 5</div>
+                <div class="book-info">
+                  <h4>The Dark Forest</h4>
+                  <p>Cixin Liu</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <nav class="main-nav">
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-library"
+            >
+              <i class="fas fa-book-bookmark"></i>Library
+            </button>
+            <button
+              class="nav-item active"
+              data-action="showPage"
+              data-target="page-browse"
+            >
+              <i class="fas fa-search"></i>Browse
+            </button>
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-profile"
+            >
+              <i class="fas fa-user"></i>Profile
+            </button>
+          </nav>
+        </div>
+
+        <!-- PAGE: Book Detail -->
+        <div id="page-book-detail" class="page">
+          <div class="page-header">
+            <button
+              class="back-button"
+              data-action="showPage"
+              data-target="page-search-results"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+          </div>
+          <div class="page-content book-detail-content">
+            <div class="book-detail-cover">Book 4</div>
+            <div class="book-detail-info">
+              <h2>The Three-Body Problem</h2>
+              <p>Cixin Liu</p>
+              <button
+                class="button button-primary"
+                data-action="showPage"
+                data-target="page-reader"
+              >
+                Read Now
+              </button>
+              <button class="button button-secondary" id="download-button">
+                Download
+              </button>
+            </div>
+          </div>
+          <nav class="main-nav">
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-library"
+            >
+              <i class="fas fa-book-bookmark"></i>Library
+            </button>
+            <button
+              class="nav-item active"
+              data-action="showPage"
+              data-target="page-browse"
+            >
+              <i class="fas fa-search"></i>Browse
+            </button>
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-profile"
+            >
+              <i class="fas fa-user"></i>Profile
+            </button>
+          </nav>
+        </div>
+
+        <!-- PAGE: Reader -->
+        <div id="page-reader" class="page">
+          <div class="page-header reader-header">
+            <button
+              class="back-button"
+              data-action="showPage"
+              data-target="page-library"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="back-button" id="reader-settings-button">
+              <i class="fas fa-font"></i>a
+            </button>
+          </div>
+          <div class="page-content reader-content" id="reader-content-area">
+            <h3>Chapter 1</h3>
+            <p>
+              It was a dark and stormy night; the rain fell in torrents—except
+              at occasional intervals, when it was checked by a violent gust of
+              wind which swept up the streets (for it is in London that our
+              scene lies), rattling along the housetops, and fiercely agitating
+              the scanty flame of the lamps that struggled against the darkness.
+            </p>
+            <p>
+              "What a night!" murmured the solitary traveler, as he wrapped his
+              cloak closer around him, and peered anxiously through the gloom.
+            </p>
+            <p>
+              The wind, which had been for a temporary lull, now burst forth
+              with redoubled violence, and the rain, which had been pattering
+              gently against the windows, now beat against them with a force
+              that threatened to shatter them to atoms...
+            </p>
+            <p>(...)</p>
+          </div>
+        </div>
+
+        <!-- PAGE: Profile -->
+        <div id="page-profile" class="page">
+          <div class="page-header">
+            <h2>Profile</h2>
+          </div>
+          <div class="page-content">
+            <div class="profile-header">
+              <div class="profile-icon"><i class="fas fa-user"></i></div>
+              <h3>Reader</h3>
+            </div>
+
+            <div class="stats-container">
+              <div class="stat-item">
+                <div class="value">5</div>
+                <div class="label">Day Streak</div>
+              </div>
+              <div class="stat-item">
+                <div class="value">1450</div>
+                <div class="label">Total Points</div>
+              </div>
+              <div class="stat-item">
+                <div class="value">12</div>
+                <div class="label">Books Read</div>
+              </div>
+            </div>
+
+            <h3>My Achievements</h3>
+            <div class="badge-grid">
+              <div class="badge-item">
+                <div class="badge-icon unlocked">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <p>First Book</p>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon unlocked">
+                  <i class="fas fa-fire"></i>
+                </div>
+                <p>3-Day Streak</p>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon"><i class="fas fa-download"></i></div>
+                <p>First Download</p>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon"><i class="fas fa-book-reader"></i></div>
+                <p>10 Books</p>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon"><i class="fas fa-moon"></i></div>
+                <p>Night Reader</p>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon"><i class="fas fa-bookmark"></i></div>
+                <p>Page Turner</p>
+              </div>
+            </div>
+          </div>
+          <nav class="main-nav">
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-library"
+            >
+              <i class="fas fa-book-bookmark"></i>Library
+            </button>
+            <button
+              class="nav-item"
+              data-action="showPage"
+              data-target="page-browse"
+            >
+              <i class="fas fa-search"></i>Browse
+            </button>
+            <button
+              class="nav-item active"
+              data-action="showPage"
+              data-target="page-profile"
+            >
+              <i class="fas fa-user"></i>Profile
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- MODAL: Reader Settings -->
+      <div class="modal-overlay" id="reader-settings-modal">
+        <div class="reader-settings-modal">
+          <h3>Display Settings</h3>
+
+          <div class="setting-group">
+            <label>Font Size</label>
+            <div class="choice-group">
+              <button
+                class="choice-button"
+                data-action="setFontSize"
+                data-value="font-small"
+              >
+                Small
+              </button>
+              <button
+                class="choice-button active"
+                data-action="setFontSize"
+                data-value="font-normal"
+              >
+                Medium
+              </button>
+              <button
+                class="choice-button"
+                data-action="setFontSize"
+                data-value="font-large"
+              >
+                Large
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Background</label>
+            <div class="choice-group">
+              <button
+                class="choice-button active"
+                data-action="setBg"
+                data-value="bg-light"
+              >
+                Light
+              </button>
+              <button
+                class="choice-button"
+                data-action="setBg"
+                data-value="bg-sepia"
+              >
+                Sepia
+              </button>
+              <button
+                class="choice-button"
+                data-action="setBg"
+                data-value="bg-dark"
+              >
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <button
+            class="button button-primary"
+            id="close-modal-button"
+            style="margin-top: 20px"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const allPages = document.querySelectorAll(".page");
+      const allNavItems = document.querySelectorAll(".nav-item");
+      const allClickable = document.querySelectorAll(
+        '[data-action="showPage"]'
+      );
+      const searchInput = document.getElementById("search-input");
+      const downloadButton = document.getElementById("download-button");
+
+      // Reader Settings
+      const readerModal = document.getElementById("reader-settings-modal");
+      const openModalButton = document.getElementById("reader-settings-button");
+      const closeModalButton = document.getElementById("close-modal-button");
+      const readerContent = document.getElementById("reader-content-area");
+
+      // Function to switch pages
+      function showPage(pageId) {
+        // Hide all pages
+        allPages.forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        // Show target page
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) {
+          targetPage.classList.add("active");
+        }
+
+        // Update nav active state
+        allNavItems.forEach((item) => {
+          item.classList.remove("active");
+          if (item.dataset.target === pageId) {
+            item.classList.add("active");
+          }
+        });
+      }
+
+      // Add event listeners to all navigation buttons
+      allClickable.forEach((button) => {
+        button.addEventListener("click", () => {
+          const targetPageId = button.dataset.target;
+          showPage(targetPageId);
+        });
+      });
+
+      // Mock search
+      searchInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          showPage("page-search-results");
+        }
+      });
+
+      // Mock download button
+      downloadButton.addEventListener("click", () => {
+        downloadButton.textContent = "Downloading...";
+        setTimeout(() => {
+          downloadButton.textContent = "Downloaded ✓";
+          downloadButton.disabled = true;
+          downloadButton.style.backgroundColor = "#d4edda";
+          downloadButton.style.color = "#155724";
+          downloadButton.style.borderColor = "#c3e6cb";
+        }, 1500);
+      });
+
+      // Reader Settings Modal Logic
+      openModalButton.addEventListener("click", () => {
+        readerModal.classList.add("active");
+      });
+
+      closeModalButton.addEventListener("click", () => {
+        readerModal.classList.remove("active");
+      });
+
+      // Click outside modal to close
+      readerModal.addEventListener("click", (e) => {
+        if (e.target === readerModal) {
+          readerModal.classList.remove("active");
+        }
+      });
+
+      // Reader Settings - Font Size
+      const fontButtons = document.querySelectorAll(
+        '[data-action="setFontSize"]'
+      );
+      fontButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove all size classes
+          readerContent.classList.remove("font-small", "font-large");
+          // Add the new one (if not normal)
+          if (button.dataset.value !== "font-normal") {
+            readerContent.classList.add(button.dataset.value);
+          }
+          // Update active button
+          fontButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+
+      // Reader Settings - Background
+      const bgButtons = document.querySelectorAll('[data-action="setBg"]');
+      bgButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove all bg classes
+          readerContent.classList.remove("bg-sepia", "bg-dark");
+          // Add the new one (if not light)
+          if (button.dataset.value !== "bg-light") {
+            readerContent.classList.add(button.dataset.value);
+          }
+          // Update active button
+          bgButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
